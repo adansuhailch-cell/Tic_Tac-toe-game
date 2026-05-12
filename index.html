@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="../assets/Tic-tac.png" />
+    <link rel="stylesheet" href="style.css">
+    <title>Adan's Tic Tac Toe — Upgraded</title>
+</head>
+
+<body>
+    <header>
+        <div class="brand">Adan's Tic Tac Toe</div>
+        <div class="controls">
+            <div style="font-size: 13px; color: var(--muted); margin-right: 4px">
+                Music
+            </div>
+            <button id="playPause" class="iconBtn">Play</button>
+            <label class="iconBtn">Load MP3<input id="audioFile" type="file" accept="audio/*" /></label>
+            <label class="iconBtn">Load Video<input id="videoFile" type="file" accept="video/*" /></label>
+        </div>
+    </header>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="containerApp" id="appContainer">
+        <!-- left: game -->
+        <div class="card left">
+            <h2 class="title">Tic Tac Toe</h2>
+            <div class="status" id="status">Turn: X</div>
+
+            <div class="board" id="board">
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+            </div>
+
+            <button class="btnPrimary" id="reset">Reset Game</button>
+        </div>
+
+        <!-- right: media & info -->
+        <div class="card right">
+            <div class="mediaBox">
+                <label>Background audio (play/pause, or load your mp3):</label>
+                <div class="audioControls">
+                    <button id="demoMusic" class="smallBtn">Demo Music</button>
+                    <button id="muteMusic" class="smallBtn">Mute</button>
+                    <div style="
+                flex: 1;
+                text-align: right;
+                color: var(--muted);
+                font-size: 13px;
+              " id="audioLabel">
+                        No audio loaded
+                    </div>
+                </div>
+                <audio id="bgAudio" loop></audio>
+            </div>
+
+            <div class="mediaBox" style="position: relative">
+                <label>Optional local music video (load a file to preview):</label>
+                <video id="bgVideo" controls playsinline></video>
+                <button id="videoPlayOverlay" class="videoPlayBtn" style="display: none">
+                    Play Video
+                </button>
+                <div style="font-size: 12px; color: var(--muted); margin-top: 6px">
+                    You can load a local MP4/MOV file via the "Load Video" button in the
+                    header. Video will attempt to play immediately after loading.
+                </div>
+            </div>
+
+            <div style="margin-top: 6px; color: var(--muted); font-size: 13px">
+                Tip: Load your MP3 using "Load MP3". When X or O wins you'll get a
+                confetti + emoji celebration and a short celebration sound.
+            </div>
+            <div>
+                <a href="../index.html" style="color: aqua; text-decoration: none">⬅ Back to Main Page</a>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
